@@ -48,7 +48,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/tstanmay13/orchestrate.git",
-        "sha": "c6e17a48f6db591b29afea41249855b7e64185b6"
+        "sha": "6015510e5fc4beb3a5260a4aecc480fa4c8299a0"
       },
       "policy": {
         "installation": "AVAILABLE",
