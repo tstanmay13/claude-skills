@@ -44,7 +44,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/tstanmay13/orchestrate.git",
-        "sha": "13814479f994df0edafb4ef38edac1472907bf1b"
+        "sha": "b1c4dabfe2ec2deeb9071020c8cc7cf501e9cee1"
       },
       "description": "Run a multi-session job as its orchestrator: plan, brief worker sessions, monitor, verify their claims, and loop the human in only for decisions.",
       "category": "workflow"
