@@ -59,6 +59,16 @@ class PackageTests(unittest.TestCase):
             self.assertFalse(any('PRIVATE_MARKER' in archive.read(name).decode() for name in archive.namelist()))
         self.assertTrue((self.root / 'dist/SHA256SUMS').is_file())
 
+    def test_archive_leaves_out_files_git_ignores(self):
+        (self.repo / '.gitignore').write_text('__pycache__/\n.env\n')
+        self.commit()
+        cache = self.repo / 'skills/example/__pycache__'
+        cache.mkdir()
+        (cache / 'tool.pyc').write_bytes(b'/Users/someone/tool.py')
+        catalog.package(self.root, self.root / 'dist')
+        with zipfile.ZipFile(self.root / 'dist/example-1.0.0.zip') as archive:
+            self.assertFalse([n for n in archive.namelist() if '__pycache__' in n])
+
     def test_dirty_source_cannot_be_released(self):
         (self.repo / 'skills/example/SKILL.md').write_text('uncommitted edit')
         with self.assertRaises((AssertionError, ValueError)):

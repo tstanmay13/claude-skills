@@ -90,7 +90,8 @@ def package(root, output):
         for optional in ['NOTICE.md', 'THIRD_PARTY_NOTICES.md']:
             if (repo / optional).exists():
                 files.append(repo / optional)
-        files += [p for p in (repo / 'skills').rglob('*') if p.is_file()]
+        # Only committed files: the folder also holds ignored ones, such as __pycache__ with local paths.
+        files += [repo / p for p in git(repo, 'ls-files', '-z', '--', 'skills').split('\0') if p]
         interface = manifest['extensions']['com.openai']['interface']
         files += [repo / interface[key] for key in ['logo', 'composerIcon']]
         files += [repo / p for p in interface.get('screenshots', [])]
